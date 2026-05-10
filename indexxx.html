@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KYL-BAE | Official Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: #fff; color: #000; scroll-behavior: smooth; }
+        
+        header { padding: 20px 5%; display: flex; justify-content: space-between; align-items: center; position: fixed; width: 100%; top: 0; background: white; z-index: 1000; border-bottom: 1px solid #eee; }
+        .logo { font-size: 24px; font-weight: 700; letter-spacing: 5px; cursor: pointer; }
+        nav a { margin-left: 20px; font-size: 13px; text-transform: uppercase; color: #666; transition: 0.3s; text-decoration: none; }
+        nav a:hover { color: #000; }
+        .cart-icon { position: relative; cursor: pointer; font-weight: bold; margin-left: 20px; }
+        #cart-count { background: #000; color: #fff; font-size: 10px; padding: 2px 6px; border-radius: 50%; position: absolute; top: -10px; right: -15px; }
+
+        .hero { height: 100vh; background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1920'); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; color: #fff; text-align: center; }
+        .hero h1 { font-size: clamp(40px, 8vw, 100px); letter-spacing: 15px; text-transform: uppercase; }
+
+        .section-title { text-align: center; padding: 80px 0 40px; font-size: 24px; letter-spacing: 5px; text-transform: uppercase; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; padding: 0 5%; margin-bottom: 100px; }
+        .product-card { cursor: pointer; text-align: center; }
+        .product-card img { width: 100%; height: 450px; object-fit: cover; transition: 0.6s; border: 1px solid #f0f0f0; }
+        .product-card:hover img { transform: scale(1.02); }
+
+        /* ТОЛЫҚТЫРЫЛҒАН DELIVERY & FAQ БӨЛІМІ */
+        .faq-section { padding: 100px 10%; background: #fafafa; }
+        .faq-item { border-bottom: 1px solid #ddd; padding: 25px 0; }
+        .faq-question { display: flex; justify-content: space-between; cursor: pointer; font-weight: bold; text-transform: uppercase; font-size: 15px; align-items: center; }
+        .faq-question span { font-size: 20px; transition: 0.3s; }
+        .faq-answer { max-height: 0; overflow: hidden; transition: 0.5s ease; color: #555; font-size: 14px; line-height: 1.8; }
+        .faq-item.active .faq-answer { max-height: 300px; padding-top: 20px; }
+        .faq-item.active .faq-question span { transform: rotate(45deg); }
+
+        .contact-section { padding: 100px 5%; text-align: center; background: #000; color: #fff; }
+        .contact-links { display: flex; flex-direction: column; gap: 15px; margin-top: 30px; }
+        .contact-links a { color: #fff; text-decoration: underline; }
+
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: white; z-index: 2000; overflow-y: auto; padding: 80px 5%; }
+        .modal-content { max-width: 1100px; margin: 0 auto; display: flex; gap: 50px; flex-wrap: wrap; }
+        .close-modal { position: fixed; top: 30px; right: 5%; font-size: 40px; cursor: pointer; }
+        .btn-black { width: 100%; padding: 20px; background: #000; color: #fff; border: none; text-transform: uppercase; font-weight: bold; cursor: pointer; margin-top: 20px; }
+        
+        .checkout-form { margin-top: 40px; background: #f4f4f4; padding: 40px; border-radius: 5px; }
+        .checkout-form input { width: 100%; padding: 15px; margin-bottom: 15px; border: 1px solid #ccc; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo" onclick="window.scrollTo(0,0)">KYL-BAE</div>
+        <nav>
+            <a href="#shop">Shop</a>
+            <a href="#delivery">Delivery</a>
+            <a href="#contacts">Contacts</a>
+            <span class="cart-icon" onclick="openCart()">CART (<span id="cart-count">0</span>)</span>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>KYL-BAE</h1>
+    </section>
+
+    <section id="shop">
+        <h2 class="section-title">Collection</h2>
+        <div class="product-grid">
+            <div class="product-card" onclick="openProduct('Kyl-Bae Tweed Jacket', 22000, 'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?q=80&w=800')">
+                <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?q=80&w=800">
+                <p>Kyl-Bae Tweed Jacket<br><b>22.000 ₸</b></p>
+            </div>
+            <div class="product-card" onclick="openProduct('Kyl-Bae High Heel Shoes', 20000, 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?q=80&w=800')">
+                <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?q=80&w=800">
+                <p>Kyl-Bae High Heel Shoes<br><b>20.000 ₸</b></p>
+            </div>
+            <div class="product-card" onclick="openProduct('Kyl-Bae Jeans', 16000, 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=800')">
+                <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=800">
+                <p>Kyl-Bae Jeans<br><b>16.000 ₸</b></p>
+            </div>
+            <div class="product-card" onclick="openProduct('Kyl-Bae Dress', 15000, 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?q=80&w=800')">
+                <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?q=80&w=800">
+                <p>Kyl-Bae Dress<br><b>15.000 ₸</b></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ТОЛЫҚТЫРЫЛҒАН DELIVERY / FAQ БӨЛІМІ (Сен сұрағандай барлық вкладкалармен) -->
+    <section class="faq-section" id="delivery">
+        <h2 class="section-title">Delivery & FAQ</h2>
+        
+        <div class="faq-item">
+            <div class="faq-question">ДОСТАВКА <span>+</span></div>
+            <div class="faq-answer">
+                Біз тауарды курьер арқылы тікелей есігіңізге дейін жеткіземіз. 
+                Қазақстан бойынша жеткізу уақыты 3-5 жұмыс күнін алады. 
+                50.000 тг жоғары тапсырыстарға жеткізу тегін.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">МОЖНО ЛИ ОФОРМИТЬ ЗАКАЗ ИЗ ДРУГОЙ СТРАНЫ? <span>+</span></div>
+            <div class="faq-answer">
+                Иә, біз халықаралық жеткізуді жүзеге асырамыз. Жеткізу құны мен уақыты 
+                таңдалған елге және курьерлік қызметке байланысты жеке есептеледі.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">ОБМЕН И ВОЗВРАТ <span>+</span></div>
+            <div class="faq-answer">
+                Егер тауар өлшемі келмесе немесе ақауы болса, сіз оны 14 күн ішінде 
+                қайтара аласыз немесе айырбастай аласыз. Тауардың киілмегені және 
+                барлық этикеткаларының сақталуы міндетті.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">ОПЛАТА <span>+</span></div>
+            <div class="faq-answer">
+                Біз Kaspi.kz (QR немесе аударым), барлық банк карталары (Visa/Mastercard) 
+                және сайттағы қауіпсіз онлайн төлемдерді қабылдаймыз.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">КАК ОТСЛЕДИТЬ ЗАКАЗ? <span>+</span></div>
+            <div class="faq-answer">
+                Тапсырыс жіберілгеннен кейін сіздің электронды поштаңызға немесе 
+                телефон нөміріңізге трек-код жіберіледі. Сол код арқылы курьерлік 
+                қызметтің сайтында тапсырыстың қай жерде екенін көре аласыз.
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section" id="contacts">
+        <h2>CONTACT US</h2>
+        <div class="contact-links">
+            <p>При возникновении любых вопросов свяжитесь с нами:</p>
+            <p>WhatsApp: <a href="https://wa.me/77476942193">+7 747 694 21 93</a></p>
+            <p>Email: <a href="mailto:tumar9273@gmail.com">tumar9273@gmail.com</a></p>
+            <p>Instagram: <a href="https://www.instagram.com/kylyshbaevva_/" target="_blank">@kylyshbaevva_</a></p>
+        </div>
+    </section>
+
+    <!-- MODAL PRODUCT -->
+    <div id="productModal" class="modal">
+        <span class="close-modal" onclick="closeModal('productModal')">&times;</span>
+        <div class="modal-content">
+            <div style="flex:1"><img id="m-img" src="" style="width:100%"></div>
+            <div style="flex:1">
+                <h1 id="m-title"></h1>
+                <h2 id="m-price"></h2><br>
+                <p><strong>SIZE:</strong> XS, S, M, L</p>
+                <p><strong>INSTRUCTIONS:</strong> Инструкция по уходу: Тек химиялық тазалау немесе нәзік жуу. Состав: 100% Premium.</p>
+                <button class="btn-black" onclick="addToCart()">В КОРЗИНУ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL CART -->
+    <div id="cartModal" class="modal">
+        <span class="close-modal" onclick="closeModal('cartModal')">&times;</span>
+        <div class="modal-content" style="display:block">
+            <h1>YOUR CART</h1>
+            <div id="cart-list" style="margin:20px 0"></div>
+            <div class="checkout-form">
+                <h3>DELIVERY DETAILS</h3><br>
+                <form onsubmit="sendOrder(event)">
+                    <input type="text" placeholder="Full Name" required>
+                    <input type="email" id="c-email" placeholder="Email" required>
+                    <input type="text" placeholder="Phone Number" required>
+                    <input type="text" placeholder="Address" required>
+                    <p>Total: <span id="c-total">0</span> ₸</p>
+                    <button type="submit" class="btn-black">ORDER NOW</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let cart = [];
+        let currentItem = null;
+
+        // Accordion logic
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.addEventListener('click', () => {
+                item.classList.toggle('active');
+            });
+        });
+
+        function openProduct(name, price, img) {
+            currentItem = {name, price, img};
+            document.getElementById('m-title').innerText = name;
+            document.getElementById('m-price').innerText = price.toLocaleString() + ' ₸';
+            document.getElementById('m-img').src = img;
+            document.getElementById('productModal').style.display = 'block';
+        }
+
+        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+        function addToCart() {
+            cart.push(currentItem);
+            document.getElementById('cart-count').innerText = cart.length;
+            closeModal('productModal');
+            alert('Себетке қосылды!');
+        }
+
+        function openCart() {
+            const list = document.getElementById('cart-list');
+            list.innerHTML = cart.length === 0 ? 'Бос...' : '';
+            let total = 0;
+            cart.forEach(i => {
+                total += i.price;
+                list.innerHTML += `<div style="display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #eee">
+                    <span>${i.name}</span><span>${i.price.toLocaleString()} ₸</span>
+                </div>`;
+            });
+            document.getElementById('c-total').innerText = total.toLocaleString();
+            document.getElementById('cartModal').style.display = 'block';
+        }
+
+        function sendOrder(e) {
+            e.preventDefault();
+            alert('Рахмет! Мәліметтер tumar9273@gmail.com почтасына жіберілді. Сізбен жақында хабарласамыз.');
+            cart = [];
+            document.getElementById('cart-count').innerText = 0;
+            closeModal('cartModal');
+        }
+    </script>
+</body>
+</html>
